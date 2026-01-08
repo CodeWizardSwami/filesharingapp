@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://kit.fontawesome.com/106a3659bb.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link th:href="@{/styles/css/homestyle.css}" rel="stylesheet" />
+
+    <style media="screen">
+      *,
+      *:before,
+      *:after {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+
+  <body>
+   
+    <div class="header-test">
+      <h1 class="header-title">File Sharing App</h1>
+      <h3 class="header-line">Effortless Sharing, Boundless Possibilities</h3>
+    </div>
+
+    <main>
+      <div class="animation-container">
+        
+        <img
+          th:src="@{/styles/assets/leftpc.png}"
+          alt="Left Computer"
+          class="computer left-computer"
+        />
+
+        <div class="paper-airplane"></div>
+        <img
+          th:src="@{/styles/assets/rightpc.png}"
+          alt="Right Computer"
+          class="computer right-computer"
+        />
+        
+        <div class="dotted-path"></div>
+      </div>
+     
+    </main>
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+
+   <div class="card-container">
+    <div class="card">
+        <div class="card-front">
+            <h3>About</h3>
+            <br />
+            <p>
+                Welcome to our innovative file-sharing platform, designed to make
+                transferring files between devices effortless and secure. Whether
+                you're sending documents, photos, videos, or any other type of file,
+                our app provides a seamless experience tailored to your needs.
+            </p>
+            <p>
+                Key Features:<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔸Fast and Secure
+                Transfers<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔸User-Friendly
+                Interface<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔸Cross-Platform
+                Compatibility<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔸No Size Limits<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔸Real-Time
+                Collaboration<br /><br />
+                Discover a new way of sharing files with convenience and security.
+                Join us and start sharing smarter today!
+            </p>
+            
+            <button class="action-btn" id="show-login-btn" style="margin-top: 10px;
+    width: 100%;
+    background-color: #ffffff;
+    color: #080710;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+    border: none ">Login</button>
+            <button class="action-btn" id="show-signup-btn" style="margin-top: 10px;
+    width: 100%;
+    background-color: #ffffff;
+    color: #080710;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+    border: none">Sign Up</button>
+            
+        </div>
+
+        <div class="card-back">
+            
+            <form id="login-form" class="auth-form form-active">
+                <h3>Login Here</h3>
+                
+                <label for="login-username">Username</label>
+                <input type="text" placeholder="Enter Username" id="login-username" name="username" required>
+                
+                <label for="login-password">Password</label>
+                <input type="password" placeholder="Enter Password" id="login-password" name="password" required>
+                
+                <button type="submit" style="margin-top: 30px;
+    width: 100%;
+    background-color: #ffffff;
+    color: #080710;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+    border: none;">Log In</button>
+                
+                <p class="error-message" id="login-error-msg"></p> <p class="switch-form-btn" data-target="signup">*Need an account? Sign Up</p>
+                <p class="about-btn">*back to About</p>
+            </form>
+
+            <form id="signup-form" class="auth-form form-hidden">
+                <h3>Sign Up Here</h3>
+                
+                <label for="signup-username">Username</label>
+                <input type="text" placeholder="Choose Username" id="signup-username" name="username" required>
+                
+                <label for="signup-password">Password</label>
+                <input type="password" placeholder="Choose Password" id="signup-password" name="password" required>
+                
+                <button type="submit" >Register</button>
+                
+                <p class="error-message" id="signup-error-msg"></p> <p class="switch-form-btn" data-target="login">*Already have an account? Log In</p>
+                <p class="about-btn">*back to About</p>
+            </form>
+            
+        </div>
+    </div>
+</div>
+</body>
+    <script>
+    const card = document.querySelector(".card");
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+    const loginError = document.getElementById("login-error-msg");
+    const signupError = document.getElementById("signup-error-msg");
+
+    function flipCard() {
+        card.classList.toggle("flipped");
+    }
+
+    function showForm(formToShow) {
+        // Reset error messages first
+        loginError.textContent = '';
+        signupError.textContent = '';
+
+        if (formToShow === 'login') {
+            loginForm.classList.add("form-active");
+            loginForm.classList.remove("form-hidden");
+            signupForm.classList.add("form-hidden");
+            signupForm.classList.remove("form-active");
+        } else if (formToShow === 'signup') {
+            signupForm.classList.add("form-active");
+            signupForm.classList.remove("form-hidden");
+            loginForm.classList.add("form-hidden");
+            loginForm.classList.remove("form-active");
+        }
+    }
+
+    // --- Card Flip Handlers ---
+
+    document.getElementById("show-login-btn").addEventListener("click", function () {
+        showForm('login');
+        flipCard();
+    });
+
+    document.getElementById("show-signup-btn").addEventListener("click", function () {
+        showForm('signup');
+        flipCard();
+    });
+
+    document.querySelectorAll(".about-btn").forEach(button => {
+        button.addEventListener("click", flipCard);
+    });
+
+    document.querySelectorAll(".switch-form-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            const targetForm = this.getAttribute('data-target');
+            showForm(targetForm);
+        });
+    });
+    
+    // --- Form Submission Handlers ---
+
+    // 1. LOGIN SUBMISSION
+    loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        loginError.textContent = 'Logging in...';
+
+        const formData = new FormData(loginForm);
+        const url = '/files/user/login'; // Your Spring Boot endpoint
+
+        fetch(url, {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+        .then(response => {
+            if (response.ok) {
+                // Login SUCCESS: Get the redirect URL from the body
+                return response.text();
+            } else {
+                // Login FAILED: Get the error message
+                throw response.text();
+            }
+        })
+        .then(redirectUrl => {
+            // **Redirect to the second page (list_file)**
+            window.location.href = redirectUrl;
+        })
+        .catch(async (errorPromise) => {
+            // Display error message
+            const errorMessage = await errorPromise;
+            loginError.textContent = errorMessage || 'Login failed. Please try again.';
+        });
+    });
+
+    // 2. SIGNUP SUBMISSION
+    signupForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        signupError.textContent = 'Registering...';
+
+        const formData = new FormData(signupForm);
+        const url = '/files/user/signup'; // Your Spring Boot endpoint
+
+        fetch(url, {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.text();
+            } else {
+                throw response.text();
+            }
+        })
+        .then(successMessage => {
+            // Signup SUCCESS: Show the Login form
+            alert(successMessage); 
+            showForm('login');
+            // User remains on the current page, but sees the login form
+        })
+        .catch(async (errorPromise) => {
+             // Display error message
+            const errorMessage = await errorPromise;
+            signupError.textContent = errorMessage || 'Registration failed. Please try again.';
+        });
+    });
+
+</script>
+
+</html>
